@@ -15,8 +15,31 @@ function theGrid(squaresPerSide) {
     square.style.width = `${squareSize}px`;
     square.style.height = `${squareSize}px`;
 
+    square.dataset.hoverCount = 0;
+    square.dataset.baseColor = "";
+
     square.addEventListener("mouseenter", () => {
-      square.style.backgroundColor = "red";
+      let hoverCount = parseInt(square.dataset.hoverCount, 10);
+
+      if (hoverCount === 0) {
+        const r = Math.floor(Math.random() * 256);
+        const g = Math.floor(Math.random() * 256);
+        const b = Math.floor(Math.random() * 256);
+
+        square.dataset.baseColor = `${r},${g},${b}`;
+        square.style.backgroundColor = `rgb(${r},${g},${b})`;
+      } else if (hoverCount < 10) {
+        const [r, g, b] = square.dataset.baseColor.split(",").map(Number);
+        const darkenFactor = 1 - (hoverCount + 1) * 0.1;
+        const newR = Math.floor(r * darkenFactor);
+        const newG = Math.floor(g * darkenFactor);
+        const newB = Math.floor(b * darkenFactor);
+        square.style.backgroundColor`rgb(${newR},${newG},${newB})`;
+      }
+
+      if (hoverCount < 10) {
+        square.dataset.hoverCount = hoverCount + 1;
+      }
     });
 
     conDiv.appendChild(square);
