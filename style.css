@@ -10,8 +10,3 @@ body {
   margin: 0;
   background: #f4f6f8;
 }
-
-.square:hover {
-  background: red;
-  cursor: pointer;
-}
